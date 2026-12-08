@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>База знаний поддержки</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f8;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #454fae;
+        }
+
+        input {
+            padding: 12px;
+            width: 90%;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .question {
+            background: white;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>База знаний поддержки</h1>
+
+    <p>Найдите ответ на вопрос пользователя:</p>
+
+    <input
+        id="search"
+        placeholder="Введите вопрос..."
+    >
+
+    <div id="answers">
+
+        <div class="question">
+            <h3>Как восстановить пароль?</h3>
+            <p>Нажмите «Забыли пароль?» и следуйте инструкции в письме.</p>
+        </div>
+
+        <div class="question">
+            <h3>Как проверить заказ?</h3>
+            <p>Откройте раздел «Мои заказы» в личном кабинете.</p>
+        </div>
+
+        <div class="question">
+            <h3>Что делать, если не проходит оплата?</h3>
+            <p>Проверьте статус операции в банковском приложении.</p>
+        </div>
+
+    </div>
+
+    <script>
+        const search = document.getElementById("search");
+        const questions = document.querySelectorAll(".question");
+
+        search.addEventListener("input", function() {
+
+            const text = search.value.toLowerCase();
+
+            questions.forEach(function(question) {
+
+                question.style.display =
+                    question.innerText.toLowerCase().includes(text)
+                    ? "block"
+                    : "none";
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
